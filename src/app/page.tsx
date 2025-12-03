@@ -1,3 +1,5 @@
+import ConnectWallet from '@/components/ConnectWallet';
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-500">
@@ -35,11 +37,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* CTA */}
+            {/* CTA - Now uses the ConnectWallet component */}
             <div className="mt-12">
-              <button className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 px-8 py-4 rounded-full text-lg font-semibold transition-all transform hover:scale-105 shadow-lg">
-                Connect Wallet to Start
-              </button>
+              <ConnectWallet />
             </div>
 
             {/* Status */}

@@ -6,9 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "deploy": "./scripts/deploy.sh",
+    "docker:build": "DOCKER_BUILD=1 npm run build && docker build -t snapchain .",
+    "docker:run": "docker run -p 3000:3000 -e NEXT_PUBLIC_REOWN_PROJECT_ID=demo-project-id snapchain",
+    "health-check": "curl -f http://localhost:3000/api/health || exit 1"
   },
   "dependencies": {
+    "@reown/appkit": "^1.8.14",
+    "@reown/appkit-adapter-ethers": "^1.8.14",
+    "ethers": "^6.15.0",
     "next": "15.0.3",
     "react": "18.3.1",
     "react-dom": "18.3.1"
